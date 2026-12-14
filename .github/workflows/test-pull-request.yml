@@ -16,7 +16,7 @@ concurrency:
 jobs:
   unit:
     name: Unit Tests
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-26.04
     outputs:
       builders: ${{ steps.builders.outputs.builders }}
     steps:
@@ -26,7 +26,7 @@ jobs:
         persist-credentials: false
 
     - name: Setup Go
-      uses: actions/setup-go@b7ad1dad31e06c5925ef5d2fc7ad053ef454303e # v7.0.0
+      uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
       with:
         go-version-file: go.mod
 
@@ -46,7 +46,7 @@ jobs:
 
   integration:
     name: Integration Tests with Builders
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-26.04
     needs: unit
     permissions:
       contents: read
@@ -74,7 +74,7 @@ jobs:
         swap-storage: true
 
     - name: Setup Go
-      uses: actions/setup-go@b7ad1dad31e06c5925ef5d2fc7ad053ef454303e # v7.0.0
+      uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
       with:
         go-version-file: go.mod
 
@@ -94,7 +94,7 @@ jobs:
   roundup:
     name: Integration Tests
     if: ${{ always() }}
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-26.04
     needs: integration
     steps:
     - env:
@@ -111,7 +111,7 @@ jobs:
 
   upload:
     name: Upload Workflow Event Payload
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-26.04
     permissions:
       actions: write # upload the workflow event payload artifact
     steps:
